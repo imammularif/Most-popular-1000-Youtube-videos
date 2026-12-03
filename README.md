@@ -1,8 +1,9 @@
 # 📊 YouTube Trending Video Analytics Dashboard
 
-An interactive data visualization and business intelligence project analyzing the architectural patterns, audience engagement, and performance metrics of the Top 1000 Most Popular YouTube Videos Worldwide.
+An interactive data analytics and business intelligence project exploring the **Top 1,000 Most Popular YouTube Videos Worldwide**. This project combines SQL-based data analysis and Google Looker Studio visualization to investigate content distribution, audience engagement, video popularity, and publishing trends.
 
 ![Google Looker Studio](https://img.shields.io/badge/Google-Looker%20Studio-blue)
+![SQL](https://img.shields.io/badge/SQL-Data%20Analysis-orange)
 ![Data Analytics](https://img.shields.io/badge/Data-Analytics-success)
 ![CSV Dataset](https://img.shields.io/badge/Dataset-CSV-orange)
 ![Portfolio Project](https://img.shields.io/badge/Portfolio-Project-purple)
@@ -11,94 +12,200 @@ An interactive data visualization and business intelligence project analyzing th
 
 ## 📌 Project Overview
 
-This business intelligence project investigates the metadata of the **Top 1000 Most Popular YouTube Videos Worldwide**. 
+This project analyzes metadata from the **Top 1,000 Most Popular YouTube Videos Worldwide** to understand the characteristics and performance patterns of popular video content.
 
-By transforming raw multi-country tabular data into a centralized interactive analytics dashboard, this project uncovers hidden distribution patterns, engagement velocity, and temporal upload trends. The end goal is to demonstrate how data-driven storytelling can guide content creators and digital marketing stakeholders in optimizing global reach.
+The analysis uses SQL to aggregate and examine video performance metrics, including views, likes, dislikes, categories, and publication dates. The analytical results are then presented through an interactive Google Looker Studio dashboard.
+
+By combining database querying with data visualization, this project demonstrates how structured data can be transformed into meaningful information to support content performance analysis and data-driven decision-making.
 
 ---
 
 ## 🎯 Project Objectives
 
-- **Trend Identification:** Analyze the core distribution of viral video categories on a global scale.
-- **Engagement Analytics:** Deep-dive into user behavior matrices (Views vs. Likes vs. Comments).
-- **Temporal & Geo-Mapping:** Isolate peak upload lifecycles and geolocational production output.
-- **BI Development:** Build a dynamic, production-ready dashboard inside Google Looker Studio.
-- **Actionable Insights:** Translate raw charts into clear, strategic storytelling pointers.
+- **Content Distribution Analysis:** Identify the most frequently represented video categories among popular YouTube videos.
+- **Engagement Analysis:** Examine relationships between video views, likes, and dislikes.
+- **Video Performance Ranking:** Identify top-performing videos based on view counts.
+- **Temporal Analysis:** Explore video publication dates and historical performance patterns.
+- **Business Intelligence Development:** Build an interactive dashboard using Google Looker Studio.
+- **Data-Driven Insights:** Translate analytical findings into understandable business insights.
 
 ---
 
-## 🛠️ Analytics Tooling & Stack
+## 🛠️ Tools & Technologies
 
-- **BI Visualization Platform:** Google Looker Studio
-- **Data Source Ingestion:** Structured Flat Files (CSV Dataset)
-- **Data Engineering (Roadmap):** Python (Pandas & NumPy) for automated preprocessing pipelines.
+| Category | Tools / Technologies |
+|---|---|
+| Database | MySQL |
+| SQL Environment | XAMPP / Localhost |
+| SQL Client | DBeaver |
+| Data Source | CSV Dataset |
+| Data Visualization | Google Looker Studio |
 
 ---
 
-## 🔄 Analytics & Dashboard Workflow
+## 🔄 Analytics Workflow
 
 ```mermaid
-graph LR
-    A[Raw CSV Metadata] --> B[Data Validation & Structuring]
-    B --> C[Metric & Dimension Mapping]
-    C --> D[Looker Studio BI Dashboard]
-    D --> E[Insight Extraction & Storytelling]
+flowchart LR
+    A["Raw CSV Dataset"] --> B["Data Import"]
+    B --> C["MySQL Database"]
+    C --> D["SQL Query & Analysis"]
+    D --> E["Analytical Results"]
+    E --> F["Google Looker Studio"]
+    F --> G["Business Insights"]
 ```
 
 ---
 
-## 📂 Data Schema Information
+## 📂 Database Schema
 
-The analytical models are evaluated based on key structural columns within the global dataset:
-- **Identifier & Text:** `Video Title`, `Channel Title`, `Channel Country`
-- **Categorical Tagging:** `Video Category`
-- **Engagement Metrics:** `Views Count`, `Likes Count`, `Comments Count`
-- **Temporal Dimensions:** `Upload Year` / `Date`
+The dataset is stored in a MySQL table named `youtube_videos`.
+
+| Column | Data Type | Description |
+|---|---|---|
+| `rank` | SERIAL / Auto Increment | Primary key and record identifier |
+| `video` | VARCHAR | Video title |
+| `video_views` | BIGINT | Total video views |
+| `likes` | BIGINT | Total likes |
+| `dislikes` | BIGINT | Total dislikes |
+| `category` | VARCHAR | Video category |
+| `published` | DATE | Video publication date |
+
+---
+
+## 🧮 SQL Analysis
+
+SQL queries were used to retrieve, aggregate, and examine video performance data.
+
+### 1. Overall Engagement Metrics
+
+Calculate the total views, likes, dislikes, and number of video records.
+
+```sql
+SELECT
+    SUM(video_views) AS total_views,
+    SUM(likes) AS total_likes,
+    SUM(dislikes) AS total_dislikes,
+    COUNT(`rank`) AS total_videos
+FROM youtube_videos;
+```
+
+### 2. Top 10 Most Viewed Videos
+
+Retrieve the ten videos with the highest view counts.
+
+```sql
+SELECT
+    video,
+    likes,
+    dislikes,
+    video_views,
+    `rank`,
+    published
+FROM youtube_videos
+ORDER BY video_views DESC
+LIMIT 10;
+```
+
+### 3. Video Category Distribution
+
+Calculate the number and percentage of videos in each category.
+
+```sql
+SELECT
+    category,
+    COUNT(category) AS total_videos,
+    ROUND(
+        COUNT(category) * 100.0 /
+        SUM(COUNT(category)) OVER (),
+        2
+    ) AS percentage
+FROM youtube_videos
+GROUP BY category
+ORDER BY total_videos DESC;
+```
+
+### 4. Video View Ranking
+
+Retrieve video rankings based on their total view counts.
+
+```sql
+SELECT
+    `rank`,
+    video_views
+FROM youtube_videos
+ORDER BY video_views DESC;
+```
 
 ---
 
 ## 📊 Dashboard Preview & Live Access
 
-### 🌐 Live Interactive Dashboard
-✨ **Explore the Active Report:** [YouTube Trending Video Dashboard Live Link](https://lookerstudio.google.com/reporting/9cf686df-3bfb-49df-8cec-e28011b818c5)
+### 🌐 Interactive Dashboard
 
-### 📸 Static Layout Capture
+Explore the interactive Google Looker Studio report:
+
+**[Open YouTube Trending Video Analytics Dashboard](https://lookerstudio.google.com/reporting/9cf686df-3bfb-49df-8cec-e28011b818c5)**
+
+### 📸 Dashboard Screenshot
+
 <div align="center">
-  <img src="https://github.com/imammularif/Most-popular-1000-Youtube-videos/blob/main/visualization/looker_dashboard_screenshot.png" width="850"/>
+  <img src="visualization/looker_dashboard_screenshot.png" width="850" alt="YouTube Trending Video Analytics Dashboard"/>
+  <p><em>Google Looker Studio dashboard preview</em></p>
 </div>
 
 ---
 
 ## 🔍 Key Business Insights
 
-- 🎵 **Category Monopoly:** The **Music** vertical heavily dominates the ecosystem, capturing nearly **60%** share of the Top 1000 viral index.
-- 😂 **Engagement Velocity:** While Music drives high volume views, **Entertainment & Comedy** sectors yield much higher active user commentary and engagement density.
-- 🌎 **Geographical Hub:** Over half of the historically viral content structures originate from channels registered in the **United States (US)**.
-- ⏳ **High Shelf-Life Content:** Video structures deployed during the **2018–2020** temporal range continue to hold significant long-term ranking supremacy, highlighting immense content durability.
+The analysis highlights several patterns in the dataset:
+
+- 🎵 **Category Distribution:** Music represents a significant share of the most popular videos in the dataset.
+- 😂 **Audience Engagement:** Entertainment and Comedy categories provide additional perspectives for comparing audience interaction patterns.
+- 🌎 **Geographical Distribution:** Channel country information can be used to examine the geographical distribution of popular content.
+- ⏳ **Publication Trends:** Publication dates provide a basis for exploring the relationship between video age and popularity.
+
+These findings illustrate how SQL analysis and interactive visualization can help identify patterns in digital content performance.
 
 ---
 
 ## 🧠 Key Learnings
 
-- Formulating explicit metrics, calculated fields, and interactive multi-page parameters in Looker Studio.
-- Mapping high-dimensional categorical data into readable visual hierarchies.
-- Isolating signal from noise within public social platform metadata arrays.
+Through this project, I gained practical experience in:
+
+- Importing structured CSV data into a relational database.
+- Defining database columns and data types.
+- Writing SQL queries using aggregation, sorting, grouping, and window functions.
+- Analyzing video performance and category distribution.
+- Building interactive data visualizations with Google Looker Studio.
+- Communicating analytical findings through dashboard-based storytelling.
 
 ---
 
 ## 🚀 Future Improvements
 
-- Embed an automated Python pipeline to handle automated deduplication and anomaly detection.
-- Scale ingestion to support real-time data streaming via YouTube API integration.
-- Deploy predictive models to estimate video view-velocity benchmarks.
-- Add direct integration into a SQL data warehouse layer (Google BigQuery).
+Potential improvements for future development include:
+
+- Implementing an automated data preprocessing pipeline using Python, Pandas, and NumPy.
+- Integrating YouTube API data ingestion for more frequent dataset updates.
+- Developing predictive models to estimate video performance and view growth.
+- Connecting the analysis to a SQL data warehouse such as Google BigQuery.
+- Expanding the dashboard with additional engagement and temporal analysis.
 
 ---
 
 ## 👨‍💻 Author
 
-**Imammul Arif**  
-📍 Indonesia  
-🔗 LinkedIn: https://linkedin.com/in/imammularif  
-🔗 GitHub: https://github.com/imammularif
+**Imammul Arif**
 
+📍 Indonesia
+
+🔗 **LinkedIn:** https://linkedin.com/in/imammularif
+
+🔗 **GitHub:** https://github.com/imammularif
+
+🔗 **Project Repository:** https://github.com/imammularif/Most-popular-1000-Youtube-videos
+
+---
+
+*This project was developed as part of my data analytics portfolio to demonstrate practical SQL querying, database management, and business intelligence visualization skills.*
