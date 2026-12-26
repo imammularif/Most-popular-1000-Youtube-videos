@@ -1,5 +1,9 @@
 # 📊 YouTube Trending Video Analytics Dashboard
 
+<p align="center">
+  <img src="visualization/youtube-analytics-banner.png" width="100%" alt="YouTube Trending Video Analytics Dashboard">
+</p>
+
 An interactive data analytics and business intelligence project exploring the **Top 1,000 Most Popular YouTube Videos Worldwide**. This project combines SQL-based data analysis and Google Looker Studio visualization to investigate content distribution, audience engagement, video popularity, and publishing trends.
 
 ![Google Looker Studio](https://img.shields.io/badge/Google-Looker%20Studio-blue)
